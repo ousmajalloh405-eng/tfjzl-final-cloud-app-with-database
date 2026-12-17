@@ -128,7 +128,7 @@ def submit(request, course_id):
         submission.choices.add(choice)
 
     return redirect(
-        reverse('onlinecourse:exam_result',
+        reverse('onlinecourse:show_exam_result',
                 args=(course.id, submission.id))
     )
 
@@ -174,6 +174,7 @@ def show_exam_result(request, course_id, submission_id):
     context['course'] = course
     context['grade'] = total_score
     context['choices'] = choices
+    context['selected_ids'] = list(choices.values_list('id', flat=True))
 
     return render(
         request, 'onlinecourse/exam_result_bootstrap.html', context
